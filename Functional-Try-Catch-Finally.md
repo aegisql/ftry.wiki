@@ -1,1 +1,0 @@
-This is a mini fun project to create a fully functional analog of Java's try-catch-finally block
