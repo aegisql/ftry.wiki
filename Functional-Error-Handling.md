@@ -1,1 +1,1 @@
-Welcome to the ftry wiki!
+# Welcome to the ftry wiki!
