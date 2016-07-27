@@ -44,7 +44,6 @@ There are two ways we can modify our functional code
 
 1). Use more generic exception handling
 ```java
-You can do the same thing using the ftry library
 Try t = new Try(()->{
    Double result = Double.parseDouble(a)/b;
 }).orCatch(RuntimeException.class, e -> {
@@ -55,7 +54,6 @@ t.evaluator().eval();
 ```
 2) add more catch blocks
 ```java
-You can do the same thing using the ftry library
 Try t = new Try(()->{
    Double result = Double.parseDouble(a)/b;
 }).orCatch(ArithmeticException.class, e -> {
