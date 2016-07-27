@@ -96,6 +96,18 @@ public interface Eval <TH extends Throwable> {
 ...
 }
 ```
-Method eval() returns true on success, false on failure, and it can also throw a controlled exception, defined by generic type TH
+Method eval() returns true on success, false on failure, and it can also throw a controlled exception, defined by generic type TH. In this case "success" means that code you passed as a parameter to the "orCatch" methods has never been evaluated. 
 
+Class [Try](https://github.com/aegisql/ftry/blob/master/src/main/java/com/aegisql/util/function/Try.java) gives access to different evaluation scenarios. Most common method evaluatorBuilder() gives developers full control over the exception handling process, however, it is hard to use. So, we provided additional methods for most common exception handling scenarios.
+
+First you've already seen. 
+```java
+boolean result = t.evaluator().eval();
+```
+The most simple evaluator. It does not control any exceptions that can be thrown by ExceptionBlock, of Final block, or exceptions that stayed unhandled. This method is good to demonstrate the idea, but you should probably never use it.
+The reason is - it throws the most generic exception type Trowable and has limited application.
+
+runtimeEvaluator()
+
+checkedEvaluator(Class<TH> eClass)
 
