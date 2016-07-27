@@ -36,9 +36,7 @@ Let's modify our equation
 ```
 We now have three possibilities for failure
 
-NullPointerException - if a is null
-
-NumberFormatException - if a does not contain a parsable double.
-
-ArithmeticException - if b is zero.
+* NullPointerException - if a is null
+* NumberFormatException - if a does not contain a parsable double.
+* ArithmeticException - if b is zero.
 
