@@ -1,6 +1,6 @@
 # Functional wrapper around the try-catch-finally block
 
-This little library is partially inspired by the Scala [Try](http://www.scala-lang.org/api/2.9.3/scala/util/Try.html) class, but has different approach. The main goal was to keep functional code as close as possible to its operator analogue.
+This little library is partially inspired by the Scala [Try](http://www.scala-lang.org/api/2.9.3/scala/util/Try.html) class, but has different approach. The main goal was 1) to keep functional code as close as possible to its operator analogue. 2) Provide tools to handle exceptions in Java lambdas. As you probably know, lambdas cannot be used if they have unhandled checked exceptions. 
 
 Simple example:
 
