@@ -86,3 +86,16 @@ Try t = new Try(()->{
 });
 ```
 ## Evaluator
+Functional Interface [Eval](https://github.com/aegisql/ftry/blob/master/src/main/java/com/aegisql/util/function/Eval.java)
+fills the gap in Java8 functional interfaces. 
+```java
+@FunctionalInterface
+public interface Eval <TH extends Throwable> {
+	public boolean eval() throws TH;
+
+...
+}
+```
+Method eval() returns true on success, false on failure, and it can also throw a controlled exception, defined by generic type TH
+
+
