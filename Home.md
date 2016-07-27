@@ -46,7 +46,7 @@ There are two ways we can modify our functional code
 ```java
 You can do the same thing using the ftry library
 Try t = new Try(()->{
-   double result = a/b;
+   Double result = Double.parseDouble(a)/b;
 }).orCatch(RuntimeException.class, e -> {
    System.out.prinltn("Runtime Exception: "+e.getMessage());
 });
@@ -57,7 +57,7 @@ t.evaluator().eval();
 ```java
 You can do the same thing using the ftry library
 Try t = new Try(()->{
-   double result = a/b;
+   Double result = Double.parseDouble(a)/b;
 }).orCatch(ArithmeticException.class, e -> {
    System.out.prinltn("Arithmetic Exception: "+e.getMessage());
 }.orCatch(NullPointerException.class, e -> {
