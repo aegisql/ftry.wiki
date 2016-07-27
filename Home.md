@@ -27,7 +27,7 @@ t.evaluator().eval();
 As you can see, visually and semantically this code is very close to its operator prototype.
 
 What benefits gives this approach? The first thing you may notice is its lazy evaluation. Second,
-orCatch method takes a [Consumer&ltArithmeticException&gt;](http://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html), thus, you can provide inline code, as in example above, or you can
+orCatch method takes a [Consumer&lt;ArithmeticException&gt;](http://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html), thus, you can provide inline code, as in example above, or you can
 use any external method. But there are more. Lets look in more examples.
 
  
