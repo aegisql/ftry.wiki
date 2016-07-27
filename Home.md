@@ -109,5 +109,5 @@ The reason is - it throws the most generic exception type Trowable and has limit
 
 runtimeEvaluator()
 
-checkedEvaluator(Class<TH> eClass)
+checkedEvaluator(Class&lt;TH&gt; eClass)
 
