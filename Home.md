@@ -18,7 +18,7 @@ You can do the same thing using the ftry library
 ```java
 Try t = new Try(()->{
    double result = a/b;
-}).orCatch(ArithmeticException.class, (ArithmeticException e)->{
+}).orCatch(ArithmeticException.class, e -> {
    System.out.prinltn("Arithmetic Exception: "+e.getMessage());
 });
 
