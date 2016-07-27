@@ -30,4 +30,15 @@ What benefits gives this approach? The first thing you may notice is its lazy ev
 orCatch method takes a [ExceptionBlock&lt;ArithmeticException&gt;](https://github.com/aegisql/ftry/blob/master/src/main/java/com/aegisql/util/function/ExceptionBlock.java), thus, you can provide inline code, as in example above, or you can
 use any external method. But there are more. Lets look in some examples.
 
- 
+Let's modify our equation
+```java
+   Double result = Double.parseDouble(a)/b;
+```
+We now have three possibilities for failure
+
+NullPointerException - if a is null
+
+NumberFormatException - if a does not contain a parsable double.
+
+ArithmeticException - if b is zero.
+
