@@ -24,4 +24,10 @@ Try t = new Try(()->{
 
 t.evaluator().eval();
 ```
+As you can see, visually and semantically this code is very close to its operator prototype.
+
+What benefits give this approach? The first thing you may notice is its lazy evaluation. Second,
+orCatch method takes a Consumer<ArithmeticException>, thus, you can provide inline code, as in example above, or you can
+use any external method. But there are more. Lets look in more examples.
+
  
