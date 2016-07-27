@@ -40,3 +40,31 @@ We now have three possibilities for failure
 * NumberFormatException - if a does not contain a parsable double.
 * ArithmeticException - if b is zero.
 
+There are two ways we can modify our functional code
+
+1). Use more generic exception handling
+```java
+You can do the same thing using the ftry library
+Try t = new Try(()->{
+   double result = a/b;
+}).orCatch(RuntimeException.class, e -> {
+   System.out.prinltn("Runtime Exception: "+e.getMessage());
+});
+
+t.evaluator().eval();
+```
+2) add more catch blocks
+```java
+You can do the same thing using the ftry library
+Try t = new Try(()->{
+   double result = a/b;
+}).orCatch(ArithmeticException.class, e -> {
+   System.out.prinltn("Arithmetic Exception: "+e.getMessage());
+}.orCatch(NullPointerException.class, e -> {
+   System.out.prinltn("Null Pointer Exception: "+e.getMessage());
+}.orCatch(NumberFormatException.class, e -> {
+   System.out.prinltn("Number Format Exception: "+e.getMessage());
+});
+
+t.evaluator().eval();
+```
