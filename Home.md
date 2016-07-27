@@ -11,7 +11,7 @@ Connect dependency to your project (Java 8 or higher):
 </dependency>
 ```
 
-Simple examples:
+## Simple examples:
 
 Let's consider some simple Java code using exception handling
 ```java
@@ -85,3 +85,4 @@ Try t = new Try(()->{
    System.out.println("Finished!")
 });
 ```
+## Evaluator
