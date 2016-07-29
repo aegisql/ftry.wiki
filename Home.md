@@ -104,10 +104,22 @@ First you've already seen.
 ```java
 boolean result = t.evaluator().eval();
 ```
-The most simple evaluator. It does not control any exceptions that can be thrown by ExceptionBlock, of Final block, or exceptions that stayed unhandled. This method is good to demonstrate the idea, but you should probably never use it.
-The reason is - it throws the most generic exception type Trowable and has limited application.
+The most simple evaluator. It does not control any exceptions that can be thrown by ExceptionBlock, of Final block, or exceptions that stayed unhandled. This method has limited application.
+The reason is - it throws the most generic exception type Trowable and probably should never be used.
 
+```java
 runtimeEvaluator()
+```
+This evaluator wrapps all unhandled exceptions into a RuntimeException
 
+```java
 checkedEvaluator(Class&lt;TH&gt; eClass)
+```
+This evaluator wrapps all unhandled exceptions into a new instance of exception of the eClass
+
+```java
+EvalStatus result = t.wrappedEvaluator().eval();
+```
+This method provide a safe evaluator. It will never allow any exception be re-thrown or lost,
+As you noticed, its eval method returns the [EvalStatus](https://github.com/aegisql/ftry/blob/master/src/main/java/com/aegisql/util/function/EvalStatus.java) which allows you to check status of evaluation and retrieve an exception, if it happened
 
