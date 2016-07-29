@@ -113,7 +113,7 @@ runtimeEvaluator()
 This evaluator wrapps all unhandled exceptions into a RuntimeException
 
 ```java
-checkedEvaluator(Class&lt;TH&gt; eClass)
+checkedEvaluator(Class<TH> eClass)
 ```
 This evaluator wrapps all unhandled exceptions into a new instance of exception of the eClass
 
