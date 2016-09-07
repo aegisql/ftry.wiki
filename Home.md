@@ -7,9 +7,10 @@ Connect dependency to your project (Java 8 or higher):
 <dependency>
     <groupId>com.aegisql</groupId>
     <artifactId>ftry</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
 </dependency>
 ```
+Check the latest version: http://mvnrepository.com/artifact/com.aegisql/ftry
 
 ## Simple examples:
 
@@ -31,7 +32,7 @@ Try t = new Try(()->{
    System.out.prinltn("Arithmetic Exception: "+e.getMessage());
 });
 
-t.evaluator().eval();
+t.evaluator(Exception.class).eval();
 ```
 As you can see, visually and semantically this code is very close to its operator prototype.
 
@@ -59,7 +60,7 @@ Try t = new Try(()->{
    System.out.prinltn("Runtime Exception: "+e.getMessage());
 });
 
-t.evaluator().eval();
+t.evaluator(Exception.class).eval();
 ```
 2) add more catch blocks
 ```java
@@ -73,7 +74,7 @@ Try t = new Try(()->{
    System.out.prinltn("Number Format Exception: "+e.getMessage());
 });
 
-t.evaluator().eval();
+t.evaluator(Exception.class).eval();
 ```
 You can add analogue of the final block
 ```java
@@ -102,10 +103,10 @@ Class [Try](https://github.com/aegisql/ftry/blob/master/src/main/java/com/aegisq
 
 First you've already seen. 
 ```java
-boolean result = t.evaluator().eval();
+boolean result = t.evaluator(Exception.class).eval();
 ```
-The most simple evaluator. It does not control any exceptions that can be thrown by ExceptionBlock, of Final block, or exceptions that stayed unhandled. This method has limited application.
-The reason is - it throws the most generic exception type Trowable and probably should never be used.
+The most simple evaluator. This method has limited application because of its excessive interface
+It can be used as an intermediate evaluator followed by exception wrapper. (see below)
 
 ```java
 runtimeEvaluator()
@@ -113,13 +114,7 @@ runtimeEvaluator()
 This evaluator wrapps all unhandled exceptions into a RuntimeException
 
 ```java
-checkedEvaluator(Class<TH> eClass)
-```
-This evaluator wrapps all unhandled exceptions into a new instance of exception of the eClass
-
-```java
 EvalStatus result = t.wrappedEvaluator().eval();
 ```
 This method provide a safe evaluator. It will never allow any exception be re-thrown or lost,
 As you noticed, its eval method returns the [EvalStatus](https://github.com/aegisql/ftry/blob/master/src/main/java/com/aegisql/util/function/EvalStatus.java) which allows you to check status of evaluation and retrieve an exception, if it happened
-
