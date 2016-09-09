@@ -1,6 +1,6 @@
 # Functional wrapper around the try-catch-finally block
 
-This little Java8 library is partially inspired by the Scala [Try](http://www.scala-lang.org/api/2.9.3/scala/util/Try.html) class, but has different approach. The main goal was 1) to keep functional code as close as possible to its operator analogue. 2) Provide tools to handle exceptions in Java lambdas. As you probably know, lambdas cannot be used if they have unhandled checked exceptions. 
+This little Java8 library is partially inspired by the Scala [Try](http://www.scala-lang.org/api/2.9.3/scala/util/Try.html) class, but has different approach. The main goal was 1) to keep functional code as close as possible to its operator analogue. 2) Provide tools to handle exceptions in Java lambdas. As you probably know, Java 8 lambdas cannot be used if they have unhandled checked exceptions.
 
 Connect dependency to your project (Java 8 or higher):
 ```xml
@@ -36,7 +36,7 @@ t.evaluator(Exception.class).eval();
 ```
 As you can see, visually and semantically this code is very close to its operator prototype.
 
-What benefits gives this approach? The first thing you may notice is its lazy evaluation. Second,
+What benefits gives this approach? The first thing you may notice is lazy evaluation. Second,
 orCatch method takes a [ExceptionBlock&lt;ArithmeticException&gt;](https://github.com/aegisql/ftry/blob/master/src/main/java/com/aegisql/util/function/ExceptionBlock.java), thus, you can provide inline code, as in example above, or you can
 use any external method. But there are more. Lets look in some examples.
 
@@ -92,18 +92,20 @@ fills the gap in Java8 functional interfaces.
 ```java
 @FunctionalInterface
 public interface Eval <TH extends Throwable> {
-	public boolean eval() throws TH;
-
+   public boolean eval() throws TH;
 ...
 }
 ```
 Method eval() returns true on success, false on failure, and it can also throw a controlled exception, defined by generic type TH. In this case "success" means that code you passed as a parameter to the "orCatch" methods has never been evaluated. 
 
-Class [Try](https://github.com/aegisql/ftry/blob/master/src/main/java/com/aegisql/util/function/Try.java) gives access to different evaluation scenarios. Most common method evaluatorBuilder() gives developers full control over the exception handling process, however, it is hard to use. So, we provided additional methods for most common exception handling scenarios.
+Class [Try](https://github.com/aegisql/ftry/blob/master/src/main/java/com/aegisql/util/function/Try.java) gives access to different evaluation scenarios. Most common method evaluatorBuilder() gives developers full control over the exception handling process, however, it is hard to use. So, we provided additional methods for most common exception handling use cases.
 
 First you've already seen. 
 ```java
-boolean result = t.evaluator(Exception.class).eval();
+//this method will throw the SomeException _________
+//                                                  |
+//                                                  V
+boolean result = t.evaluator(SomeException.class).eval();
 ```
 The most simple evaluator. This method has limited application because of its excessive interface
 It can be used as an intermediate evaluator followed by exception wrapper. (see below)
