@@ -102,21 +102,30 @@ Class [Try](https://github.com/aegisql/ftry/blob/master/src/main/java/com/aegisq
 
 First you've already seen. 
 ```java
+public void doSomething() throws SomeException {
 //this method will throw the SomeException _________
 //                                                  |
 //                                                  V
 boolean result = t.evaluator(SomeException.class).eval();
+...
+}
 ```
-The most simple evaluator. This method has limited application because of its excessive interface
-It can be used as an intermediate evaluator followed by exception wrapper. (see below)
+The most simple evaluator. This method has special application because of its excessive interface.
+If you want to keep some type of exception unhandled and process it outside of the Try wrapper, then you should use this method. "SomeException" will be able to escape.
+It can be also used as an intermediate evaluator followed by exception wrapper. Wrapper, as clear from its name, wraps any unhandled exception into exception of type you define. 
+```java
+boolean result = t.evaluator(Throwable.class).wrapThrowable(RuntimeException.class).eval();
+```
+In this example any Throwable that escaped the eval method will be wrapped into a RuntimeException  
 
 ```java
 runtimeEvaluator()
 ```
-This evaluator wrapps all unhandled exceptions into a RuntimeException
+This evaluator wraps all unhandled exceptions into a RuntimeException. It does exactly the same exception wrapping as in example above, but much easier to use.
 
 ```java
 EvalStatus result = t.wrappedEvaluator().eval();
 ```
 This method provide a safe evaluator. It will never allow any exception be re-thrown or lost,
-As you noticed, its eval method returns the [EvalStatus](https://github.com/aegisql/ftry/blob/master/src/main/java/com/aegisql/util/function/EvalStatus.java) which allows you to check status of evaluation and retrieve an exception, if it happened
+As you noticed, its eval method returns the [EvalStatus](https://github.com/aegisql/ftry/blob/master/src/main/java/com/aegisql/util/function/EvalStatus.java) which allows you to check status of evaluation safely and retrieve an exception object, if it happened.
+
