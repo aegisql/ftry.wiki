@@ -124,7 +124,15 @@ runtimeEvaluator()
 This evaluator wraps all unhandled exceptions into a RuntimeException. It does exactly the same exception wrapping as in example above, but much easier to use.
 
 ```java
-EvalStatus result = t.wrappedEvaluator().eval();
+EvalStatus status = t.wrappedEvaluator().eval();
+
+if( status.success() ) {
+  System.out.println("");
+} else {
+   System.out.println( status.error() );
+}
+
+
 ```
 This method provide a safe evaluator. It will never allow any exception be re-thrown or lost,
 As you noticed, its eval method returns the [EvalStatus](https://github.com/aegisql/ftry/blob/master/src/main/java/com/aegisql/util/function/EvalStatus.java) which allows you to check status of evaluation safely and retrieve an exception object, if it happened.
