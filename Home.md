@@ -127,7 +127,7 @@ This evaluator wraps all unhandled exceptions into a RuntimeException. It does e
 EvalStatus status = t.wrappedEvaluator().eval();
 
 if( status.success() ) {
-  System.out.println("");
+  System.out.println("Success!");
 } else {
    System.out.println( status.error() );
 }
