@@ -7,7 +7,7 @@ Connect dependency to your project (Java 8 or higher):
 <dependency>
     <groupId>com.aegisql</groupId>
     <artifactId>ftry</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
 </dependency>
 ```
 Check the latest version: http://mvnrepository.com/artifact/com.aegisql/ftry
@@ -76,13 +76,25 @@ Try t = new Try(()->{
 
 t.evaluator(Exception.class).eval();
 ```
+3) Catch multiple exceptions in one error handler
+```java
+Try t = new Try(()->{
+   Double result = Double.parseDouble(a)/b;
+}).orCatch(ArithmeticException.class, e -> {
+   System.out.prinltn("Arithmetic Exception: "+e.getMessage());
+}.orCatch(NullPointerException.class, e -> {
+   System.out.prinltn("Null Pointer Exception: "+e.getMessage());
+}.orCatch(NumberFormatException.class, e -> {
+   System.out.prinltn("Number Format Exception: "+e.getMessage());
+});
+```
 You can add analogue of the final block
 ```java
 Try t = new Try(()->{
    Double result = Double.parseDouble(a)/b;
-}).orCatch(RuntimeException.class, e -> {
+}).orCatchOneOf(e -> {
    System.out.prinltn("Runtime Exception: "+e.getMessage());
-}).withFinal(()->{
+},ArithmeticException.class,NullPointerException.class,NumberFormatException.class).withFinal(()->{
    System.out.println("Finished!")
 });
 ```
@@ -136,4 +148,3 @@ if( status.success() ) {
 ```
 This method provide a safe evaluator. It will never allow any exception be re-thrown or lost,
 As you noticed, its eval method returns the [EvalStatus](https://github.com/aegisql/ftry/blob/master/src/main/java/com/aegisql/util/function/EvalStatus.java) which allows you to check status of evaluation safely and retrieve an exception object, if it happened.
-
