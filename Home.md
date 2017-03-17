@@ -80,13 +80,9 @@ t.evaluator(Exception.class).eval();
 ```java
 Try t = new Try(()->{
    Double result = Double.parseDouble(a)/b;
-}).orCatch(ArithmeticException.class, e -> {
-   System.out.prinltn("Arithmetic Exception: "+e.getMessage());
-}.orCatch(NullPointerException.class, e -> {
-   System.out.prinltn("Null Pointer Exception: "+e.getMessage());
-}.orCatch(NumberFormatException.class, e -> {
-   System.out.prinltn("Number Format Exception: "+e.getMessage());
-});
+}).orCatchOneOf(e -> {
+   System.out.prinltn("Runtime Exception: "+e.getMessage());
+}, ArithmeticException.class, NullPointerException.class, NumberFormatException.class));
 ```
 You can add analogue of the final block
 ```java
