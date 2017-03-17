@@ -88,9 +88,9 @@ You can add analogue of the final block
 ```java
 Try t = new Try(()->{
    Double result = Double.parseDouble(a)/b;
-}).orCatchOneOf(e -> {
+}).orCatch(RuntimeException,e -> {
    System.out.prinltn("Runtime Exception: "+e.getMessage());
-},ArithmeticException.class,NullPointerException.class,NumberFormatException.class).withFinal(()->{
+}).withFinal(()->{
    System.out.println("Finished!")
 });
 ```
